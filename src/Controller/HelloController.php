@@ -9,7 +9,9 @@ use Symfony\Component\Routing\Annotation\Route;
 class HelloController extends AbstractController {
 
     private array $messages = [
-        "hello", "hi", "bye"
+        ['message' => 'Hello', 'created' => '2026/01/12'],
+        ['message' => 'Hi', 'created' => '2025/12/12'],
+        ['message' => 'Bye!', 'created' => '2023/02/12']
     ];
 
     #[Route('/{limit<\d+>?3}', name: 'app_index')]
@@ -18,7 +20,10 @@ class HelloController extends AbstractController {
         // return new Response(implode(',', array_slice($this->messages, 0, $limit)));
         return $this->render(
             'hello/index.html.twig',
-            ['message' => implode(',', array_slice($this->messages, 0, $limit))]
+            [
+                'messages' =>  $this->messages,
+                'limit' => $limit
+            ]
         );
     }
 
